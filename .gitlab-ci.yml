@@ -1,0 +1,65 @@
+stages:
+  - devBuild
+  - devDeploy
+  - prodBuild
+  - prodDeploy
+
+dev-deploy:
+  stage: devDeploy
+
+  before_script:
+    - mkdir -p ~/.ssh
+    - echo -e "$DEV_LUXASIA_KEYFILE" > ~/.ssh/id_rsa
+    - chmod 600 ~/.ssh/id_rsa
+    - '[[ -f /.dockerenv ]] && echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config'
+  script:
+    - scp -r target/*.jar ubuntu@$DEV_LUXASIA_IP:/var/app  
+
+    - ssh ubuntu@$DEV_LUXASIA_IP "source /var/app/stop.sh"
+    - ssh ubuntu@$DEV_LUXASIA_IP "source /var/app/start.sh"
+  when: manual  
+  only:
+    - main
+  
+dev-build:
+  image: maven
+  stage: devBuild
+  script: 
+    - mvn clean install -DskipTests=true -e  
+  artifacts:
+    paths:
+      - target/*.jar
+  when: manual  
+
+  only:
+     - main
+
+prod-deploy:
+  stage: prodDeploy
+
+  before_script:
+    - mkdir -p ~/.ssh
+    - echo -e "$PROD_LUXASIA_KEY" > ~/.ssh/id_rsa
+    - chmod 600 ~/.ssh/id_rsa
+    - '[[ -f /.dockerenv ]] && echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config'
+  script:
+    - scp -r target/*.jar ubuntu@$PROD_LUXASIA_IP:/var/app  
+
+    - ssh ubuntu@$PROD_LUXASIA_IP "source /var/app/stop.sh"
+    - ssh ubuntu@$PROD_LUXASIA_IP "source /var/app/start.sh"
+  when: manual  
+  only:
+    - main
+  
+prod-build:
+  image: maven
+  stage: prodBuild
+  script: 
+    - mvn clean install -DskipTests=true -e  
+  artifacts:
+    paths:
+      - target/*.jar
+  when: manual  
+
+  only:
+     - main

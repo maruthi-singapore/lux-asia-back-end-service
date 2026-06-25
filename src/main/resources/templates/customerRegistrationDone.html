@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link href="https://fonts.googleapis.com/css?family=Josefin+Sans:300,400,600,700|Lato:300,400,700" rel="stylesheet">
+    <title>Welcome User</title>
+    <style>
+        body{
+            font-family: 'Josefin Sans', sans-serif;
+        }
+
+    </style>
+</head>
+
+<body width="100%" style="margin: 0; padding: 10px !important">
+<center style="width: 100%">
+    <div style="max-width: 700px; margin: 0 auto;border: 1px solid cornflowerblue;" class="email-container">
+        <table align="center" cellspacing="0" cellpadding="0" border="0" width="100%" style="margin: auto;">
+            <tr>
+                <div class="heading-section">
+                    <img src="https://smac-assets.s3.ap-southeast-1.amazonaws.com/Rectangle+37.png" alt="banner" width="100%" height="153px">
+                </div>
+                <table border="0" cellpadding="0" cellspacing="0" width="100%">
+                    <tr>
+                        <table style="text-align:center;" userTitle="presentation" border="0" cellpadding="0"
+                               cellspacing="0" width="100%">
+                            <p style="color:rgb(21, 7, 82);font-size:25px;text-align:left;padding-left: 60px;"><b>Dear
+                                <span th:text="${customerName}"></span> <span th:text="${surname}"></span>,</b></p>
+                            <p style="font-size:18px;">Thank you for registering your Dyson machine serial
+                                number <b><span th:text="${serialNumber}"></span></b>.Your warranty is valid from the <b><span
+                                        th:text="${startDate}"></span></b> to <b><span th:text="${endDate}"></span></b>.</p>
+                            <p style="font-size:18px;color:#000;"> You can check your warranty period at any time by clicking <a
+                                    href="https://warranty.dyson.luxasia.co.id/check-product-warranty-status">
+                                <b>here</b></a></p>
+                            <p style="font-size:18px;color:#000;">Please note you must provide proof of delivery /
+                                purchase before any work can be carried out on your machine under the guarantee. Without
+                                this proof any work carried out will be chargeable. Please keep your <b>purchase
+                                    receipt</b> or <b>delivery note</b>.</p>
+                            <p style="font-size:18px;color:#000;">If you have any questions about what a <b>Dyson
+                                guarantee covers</b>, we'll be happy to help. You can </p>
+                            <p style="font-size:18px;margin-right:23px;color:#000;"><img src="https://smac-assets.s3.ap-southeast-1.amazonaws.com/phone.png" alt="banner" width="5%" height="30px"> <span>Call us free on <b>0800-1-503800</b></span></p>
+                            <p style="font-size:18px;margin-right:15px;color:#000;"><img src="https://smac-assets.s3.ap-southeast-1.amazonaws.com/WALogo.png" alt="banner" width="5%" height="30px"> <span> WhatsApp us on <b>0811-1901-1188</b></span></span></p>
+                            <p style="font-size:18px;margin-left:53px;color:#000;"><img src="https://smac-assets.s3.ap-southeast-1.amazonaws.com/email.png" alt="banner" width="5%" height="30px"> <span>Email us at <b>dysonindonesia@luxasia.com</b></span></p>
+                            <p style="font-size:18px;color:#000;">We are open Monday to Friday 9am-6pm, Saturday 9am-6pm & closed on Sundays and public holidays.</p>
+                            <p style="font-size:18px;color:#000;">You can find the terms and conditions of the warranty by clicking <a
+                                    href="https://warranty.dyson.luxasia.co.id/terms&conditions">
+                                <b>here</b></a></p>
+                            <p style="font-size:20px;color:#000;"><b>Thank you for choosing Dyson</b></p>
+<!--                            <p style="font-size:20px;color:rgb(21, 7, 82);"><a-->
+<!--                                    href="https://dev.luxasia.app.stlclients.com/"><b>Go to LUXASIA</b></a></p>-->
+                        </table>
+                    </tr>
+
+                </table>
+
+            </tr>
+        </table>
+        <div style="height:80px;background:linear-gradient(0deg, rgba(26,74,90,0.1), rgba(26,74,90,0.1)),#fff;;color: cornsilk;padding:10px">
+            <table userTitle="presentation" cellspacing="0" cellpadding="0" border="0" width="100%"
+                   style="margin: auto;">
+                <tr>
+                    <p style="padding-top:15px;text-align:left;color:#6e7c8a;">&copy 2022 LuxAsia.</p>
+                </tr>
+            </table>
+        </div>
+    </div>
+</center>
+</body>
+
+</html>
